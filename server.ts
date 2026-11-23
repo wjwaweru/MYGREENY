@@ -456,8 +456,9 @@ app.post('/api/orders', attachOptionalSession, (req: AuthenticatedRequest, res: 
         });
       }
 
+      const taxKes = Math.round(subtotalKes * 0.16);
       const deliveryFee = subtotalKes >= 1000 ? 0 : 120;
-      const totalKes = subtotalKes + deliveryFee;
+      const totalKes = subtotalKes + taxKes + deliveryFee;
       const orderCode = `MBG-${crypto.randomInt(1000, 9999)}`;
 
       const orderRes = db
@@ -496,6 +497,7 @@ app.post('/api/orders', attachOptionalSession, (req: AuthenticatedRequest, res: 
         id: orderId,
         order_code: orderCode,
         subtotal_kes: subtotalKes,
+        tax_kes: taxKes,
         delivery_fee_kes: deliveryFee,
         total_kes: totalKes,
         payment_method: paymentMethod,

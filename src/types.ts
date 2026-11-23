@@ -57,6 +57,7 @@ export interface OrderConfirmation {
   id: number;
   order_code: string;
   subtotal_kes: number;
+  tax_kes: number;
   delivery_fee_kes: number;
   total_kes: number;
   payment_method: string;

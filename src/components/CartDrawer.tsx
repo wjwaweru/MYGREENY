@@ -45,13 +45,16 @@ export default function CartDrawer({
 
   if (!isOpen) return null;
 
+  const totalItemsCount = items.reduce((sum, item) => sum + item.quantity, 0);
   const subtotalKes = items.reduce(
     (sum, item) => sum + item.product.price_kes * item.quantity,
     0
   );
+  const taxRate = 0.16;
+  const taxKes = Math.round(subtotalKes * taxRate);
   const freeDeliveryThreshold = 1000;
   const deliveryFeeKes = items.length === 0 || subtotalKes >= freeDeliveryThreshold ? 0 : 120;
-  const totalKes = subtotalKes + deliveryFeeKes;
+  const totalKes = subtotalKes + taxKes + deliveryFeeKes;
   const amountToFreeDelivery = Math.max(0, freeDeliveryThreshold - subtotalKes);
 
   const handleCheckout = async (e: FormEvent) => {
@@ -176,6 +179,28 @@ export default function CartDrawer({
                     </span>
                   </div>
                 ))}
+                <div className="pt-2 border-t border-[#16241C]/10 space-y-1 text-[#536358]">
+                  <div className="flex justify-between">
+                    <span>Subtotal</span>
+                    <span className="font-mono tabular-nums text-[#16241C]">
+                      KES {confirmation.subtotal_kes.toLocaleString()}
+                    </span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>VAT (16%)</span>
+                    <span className="font-mono tabular-nums text-[#16241C]">
+                      KES {confirmation.tax_kes.toLocaleString()}
+                    </span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>Delivery Fee</span>
+                    <span className="font-mono tabular-nums text-[#16241C]">
+                      {confirmation.delivery_fee_kes === 0
+                        ? 'FREE'
+                        : `KES ${confirmation.delivery_fee_kes.toLocaleString()}`}
+                    </span>
+                  </div>
+                </div>
                 <div className="pt-2 border-t border-[#16241C]/10 flex justify-between font-semibold text-sm text-[#16241C]">
                   <span>Total Paid</span>
                   <span className="font-mono tabular-nums">
@@ -333,27 +358,48 @@ export default function CartDrawer({
         </div>
 
         {!confirmation && items.length > 0 && (
-          <div className="p-6 bg-white border-t border-[#16241C]/10 space-y-3">
-            <div className="space-y-1 text-xs text-[#536358]">
-              <div className="flex justify-between">
-                <span>Subtotal</span>
-                <span className="font-mono tabular-nums text-[#16241C]">
-                  KES {subtotalKes.toLocaleString()}
+          <div className="p-6 bg-white border-t border-[#16241C]/10 space-y-4">
+            <section aria-label="Order summary" className="space-y-2.5">
+              <div className="flex items-center justify-between">
+                <h3 className="text-xs font-semibold uppercase tracking-wider text-[#16241C]">
+                  Order Summary
+                </h3>
+                <span className="font-mono tabular-nums text-[11px] text-[#536358]">
+                  {totalItemsCount} {totalItemsCount === 1 ? 'item' : 'items'}
                 </span>
               </div>
-              <div className="flex justify-between">
-                <span>Neighborhood Rider</span>
-                <span className="font-mono tabular-nums text-[#16241C]">
-                  {deliveryFeeKes === 0 ? 'FREE' : `KES ${deliveryFeeKes}`}
-                </span>
+
+              <div className="p-3.5 bg-[#FAF9F6] border border-[#16241C]/10 rounded-xl space-y-1.5 text-xs text-[#536358]">
+                <div className="flex justify-between">
+                  <span>Items Subtotal</span>
+                  <span className="font-mono tabular-nums text-[#16241C]">
+                    KES {subtotalKes.toLocaleString()}
+                  </span>
+                </div>
+                <div className="flex justify-between">
+                  <span>Estimated Tax (16% VAT)</span>
+                  <span className="font-mono tabular-nums text-[#16241C]">
+                    KES {taxKes.toLocaleString()}
+                  </span>
+                </div>
+                <div className="flex justify-between">
+                  <span>Delivery Fee (Free ≥ KES 1,000)</span>
+                  <span
+                    className={`font-mono tabular-nums font-medium ${
+                      deliveryFeeKes === 0 ? 'text-[#1B5E3A]' : 'text-[#16241C]'
+                    }`}
+                  >
+                    {deliveryFeeKes === 0 ? 'FREE' : `KES ${deliveryFeeKes.toLocaleString()}`}
+                  </span>
+                </div>
+                <div className="pt-2 mt-1 border-t border-[#16241C]/10 flex justify-between text-sm font-semibold text-[#16241C]">
+                  <span>Estimated Total</span>
+                  <span className="font-mono tabular-nums">
+                    KES {totalKes.toLocaleString()}
+                  </span>
+                </div>
               </div>
-              <div className="pt-2 border-t border-[#16241C]/10 flex justify-between text-sm font-semibold text-[#16241C]">
-                <span>Total Due</span>
-                <span className="font-mono tabular-nums">
-                  KES {totalKes.toLocaleString()}
-                </span>
-              </div>
-            </div>
+            </section>
 
             <button
               type="submit"
