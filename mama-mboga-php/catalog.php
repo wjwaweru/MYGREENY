@@ -60,16 +60,26 @@ $catalogProducts = $productStmt->fetchAll();
     <p class="catalog-count"><?= count($catalogProducts) ?> items displayed</p>
   </div>
 
-  <!-- Category Filter Tabs -->
-  <div class="filter-bar" role="navigation" aria-label="Filter produce by category">
-    <?php foreach ($allowedCategories as $category): ?>
-      <a
-        href="catalog.php?category=<?= urlencode($category) ?>"
-        class="filter-tab <?= $selectedCategory === $category ? 'active' : '' ?>"
-      >
-        <?= e($category) ?>
-      </a>
-    <?php endforeach; ?>
+  <!-- Category Filter Tabs & Real-Time Search -->
+  <div class="catalog-toolbar">
+    <div class="filter-bar" role="navigation" aria-label="Filter produce by category">
+      <?php foreach ($allowedCategories as $category): ?>
+        <a
+          href="catalog.php?category=<?= urlencode($category) ?>"
+          class="filter-tab <?= $selectedCategory === $category ? 'active' : '' ?>"
+        >
+          <?= e($category) ?>
+        </a>
+      <?php endforeach; ?>
+    </div>
+
+    <input
+      type="search"
+      id="catalogSearchInput"
+      class="catalog-search-input"
+      placeholder="Search by produce name or category..."
+      aria-label="Search produce by name or category"
+    >
   </div>
 
   <?php if (empty($catalogProducts)): ?>
@@ -78,9 +88,14 @@ $catalogProducts = $productStmt->fetchAll();
       <a href="catalog.php" class="btn-primary">Show All Produce</a>
     </div>
   <?php else: ?>
-    <div class="product-grid">
+    <div class="product-grid" id="catalogProductGrid">
       <?php foreach ($catalogProducts as $product): ?>
-        <article class="product-card" data-rollover-card>
+        <article
+          class="product-card"
+          data-rollover-card
+          data-name="<?= e(strtolower($product['name'])) ?>"
+          data-category="<?= e(strtolower($product['category'])) ?>"
+        >
           <div class="product-image-wrap">
             <img
               src="<?= e($product['image_path']) ?>"

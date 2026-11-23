@@ -9,9 +9,30 @@
 
 document.addEventListener('DOMContentLoaded', () => {
   initProductRollovers();
+  initCatalogSearch();
   initRegisterValidation();
   initLoginValidation();
 });
+
+/**
+ * Real-Time Catalog Search by Produce Name or Category
+ */
+function initCatalogSearch() {
+  const searchInput = document.getElementById('catalogSearchInput');
+  const productGrid = document.getElementById('catalogProductGrid');
+  if (!searchInput || !productGrid) return;
+
+  const cards = Array.from(productGrid.querySelectorAll('.product-card'));
+  searchInput.addEventListener('input', () => {
+    const query = searchInput.value.trim().toLowerCase();
+    cards.forEach((card) => {
+      const name = card.getAttribute('data-name') || '';
+      const category = card.getAttribute('data-category') || '';
+      const matches = !query || name.includes(query) || category.includes(query);
+      card.style.display = matches ? '' : 'none';
+    });
+  });
+}
 
 /**
  * Interactive Product Image Rollovers

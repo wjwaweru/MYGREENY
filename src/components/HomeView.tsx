@@ -60,10 +60,10 @@ export default function HomeView({
 
               <button
                 type="button"
-                onClick={() => onNavigate('report')}
+                onClick={() => onNavigate('account')}
                 className="px-5 py-3 text-sm font-semibold text-[#16241C] bg-[#F2F0EB] hover:bg-[#E7E4DC] rounded-lg transition-colors cursor-pointer"
               >
-                Read Strategy Report
+                Create Account
               </button>
             </div>
           </div>
@@ -137,7 +137,7 @@ export default function HomeView({
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
           <div>
             <p className="text-xs font-medium uppercase tracking-wider text-[#1B5E3A]">
-              Today’s Database-Backed Harvest
+              Today’s Fresh Harvest
             </p>
             <h2 className="mt-1.5 font-display text-2xl sm:text-3xl font-semibold text-[#16241C]">
               Signature Kitchen Produce
@@ -180,12 +180,12 @@ export default function HomeView({
         )}
       </section>
 
-      {/* Section 3: Brick-and-Mortar Digital Transition Story */}
+      {/* Section 3: Neighborhood Value Pillars */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="bg-[#F2F0EB] border border-[#16241C]/10 rounded-2xl p-6 sm:p-10">
           <div className="max-w-2xl">
             <p className="text-xs font-medium uppercase tracking-wider text-[#1B5E3A]">
-              N-Tier Digital Transformation
+              Farm-to-Kitchen Standard
             </p>
             <h2 className="mt-2 font-display text-2xl sm:text-3xl font-semibold text-[#16241C]">
               Why households choose Mama Mboga Digital over roadside guesswork
@@ -199,30 +199,30 @@ export default function HomeView({
                 Verified farm-gate batches
               </h3>
               <p className="mt-2 text-sm text-[#536358] leading-relaxed">
-                Every tomato punnet and greens bundle is weighed digitally and logged in our SQL
-                inventory ledger with harvest timestamp and cooperative origin.
+                Every tomato punnet and greens bundle is weighed digitally and tagged with its
+                morning harvest window and cooperative origin.
               </p>
             </div>
 
             <div>
-              <p className="font-mono text-xs font-medium text-[#1B5E3A]">02. Live Stock &amp; CRM</p>
+              <p className="font-mono text-xs font-medium text-[#1B5E3A]">02. Live Stock &amp; Rewards</p>
               <h3 className="mt-2 text-base font-semibold text-[#16241C]">
                 Zero wasted morning trips
               </h3>
               <p className="mt-2 text-sm text-[#536358] leading-relaxed">
-                Real-time stock decrements prevent overselling, while registered shoppers earn
-                Mboga Loyalty Points and receive restock reminders.
+                Real-time stock availability prevents out-of-stock surprises, while registered
+                shoppers earn Mboga Loyalty Points on every basket.
               </p>
             </div>
 
             <div>
               <p className="font-mono text-xs font-medium text-[#1B5E3A]">03. Secure Checkout</p>
               <h3 className="mt-2 text-base font-semibold text-[#16241C]">
-                M-Pesa STK &amp; encrypted accounts
+                M-Pesa STK &amp; protected accounts
               </h3>
               <p className="mt-2 text-sm text-[#536358] leading-relaxed">
-                Customer credentials are protected with salted scrypt hashing, TLS transport,
-                and parameterized SQL statements across every POST request.
+                Pay seamlessly with M-Pesa STK Push or card, with encrypted customer accounts
+                and private delivery profile handling.
               </p>
             </div>
           </div>

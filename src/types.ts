@@ -1,4 +1,4 @@
-export type PageView = 'home' | 'catalog' | 'report' | 'ntier' | 'account';
+export type PageView = 'home' | 'catalog' | 'account';
 
 export interface Product {
   id: number;
@@ -68,42 +68,5 @@ export interface OrderConfirmation {
     unitLabel: string;
     quantity: number;
     unitPriceKes: number;
-  }>;
-}
-
-export interface DbInspectSnapshot {
-  counts: {
-    users: number;
-    products: number;
-    orders: number;
-  };
-  users: Array<{
-    id: number;
-    full_name: string;
-    email: string;
-    phone: string;
-    neighborhood: string;
-    loyalty_points: number;
-    created_at: string;
-  }>;
-  products: Array<{
-    id: number;
-    sku: string;
-    name: string;
-    category: string;
-    price_kes: number;
-    stock_qty: number;
-    reorder_level: number;
-    farm_origin: string;
-  }>;
-  orders: Array<{
-    id: number;
-    order_code: string;
-    customer_name: string;
-    delivery_area: string;
-    payment_method: string;
-    total_kes: number;
-    status: string;
-    created_at: string;
   }>;
 }

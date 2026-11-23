@@ -8,9 +8,7 @@ import CartDrawer from './components/CartDrawer';
 import CatalogView from './components/CatalogView';
 import HomeView from './components/HomeView';
 import Navbar from './components/Navbar';
-import NTierDatabaseView from './components/NTierDatabaseView';
 import ProductDetailModal from './components/ProductDetailModal';
-import StrategyReportView from './components/StrategyReportView';
 import { CartItem, OrderRecord, PageView, Product, UserProfile } from './types';
 
 export default function App() {
@@ -121,8 +119,20 @@ export default function App() {
 
   const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
 
+  const pageShellClass: Record<PageView, string> = {
+    home: 'bg-[#FAF9F6] text-[#16241C]',
+    catalog: 'bg-[#E7ECE8] text-[#16241C]',
+    account: 'bg-[#EBE8E1] text-[#1E1D1A]',
+  };
+
+  const footerClass: Record<PageView, string> = {
+    home: 'bg-white border-[#16241C]/10 text-[#536358]',
+    catalog: 'bg-[#DFE6E0] border-[#16241C]/12 text-[#45564B]',
+    account: 'bg-[#E2DFD7] border-[#1E1D1A]/12 text-[#57524A]',
+  };
+
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAF9F6] text-[#16241C]">
+    <div className={`min-h-screen flex flex-col transition-colors duration-200 ${pageShellClass[activePage]}`}>
       <Navbar
         activePage={activePage}
         onNavigate={handleNavigate}
@@ -153,12 +163,6 @@ export default function App() {
           />
         )}
 
-        {activePage === 'report' && <StrategyReportView />}
-
-        {activePage === 'ntier' && (
-          <NTierDatabaseView onNavigate={handleNavigate} />
-        )}
-
         {activePage === 'account' && (
           <AuthAccountView
             user={user}
@@ -166,49 +170,45 @@ export default function App() {
             onAuthSuccess={handleAuthSuccess}
             onLogout={handleLogout}
             onNavigate={handleNavigate}
+            onRefreshOrders={
+              sessionToken ? () => fetchAccountProfile(sessionToken) : undefined
+            }
           />
         )}
       </main>
 
-      <footer className="border-t border-[#16241C]/10 bg-white py-8 mt-12 no-print">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#536358]">
+      <footer className={`border-t py-8 mt-12 no-print transition-colors duration-200 ${footerClass[activePage]}`}>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs">
           <div>
-            <p className="font-display text-sm font-semibold text-[#16241C]">
+            <p className={`font-display text-sm font-semibold ${activePage === 'account' ? 'text-[#1E1D1A]' : 'text-[#16241C]'}`}>
               Mama Mboga Digital
             </p>
             <p className="mt-1">
-              CIT 3301 E-Commerce Prototype &amp; CIT 3304 Strategy Plan · Kilimani, Nairobi
+              Farm-to-Kitchen Fresh Produce Delivery · Kilimani &amp; Kileleshwa, Nairobi
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-5">
             <button
               type="button"
+              onClick={() => handleNavigate('home')}
+              className={`cursor-pointer ${activePage === 'account' ? 'hover:text-[#1E1D1A]' : 'hover:text-[#16241C]'}`}
+            >
+              Home
+            </button>
+            <button
+              type="button"
               onClick={() => handleNavigate('catalog')}
-              className="hover:text-[#16241C] cursor-pointer"
+              className={`cursor-pointer ${activePage === 'account' ? 'hover:text-[#1E1D1A]' : 'hover:text-[#16241C]'}`}
             >
               Produce Catalog
             </button>
             <button
               type="button"
-              onClick={() => handleNavigate('report')}
-              className="hover:text-[#16241C] cursor-pointer"
-            >
-              Strategy &amp; Security Report
-            </button>
-            <button
-              type="button"
-              onClick={() => handleNavigate('ntier')}
-              className="hover:text-[#16241C] cursor-pointer"
-            >
-              SQL &amp; PHP Inspector
-            </button>
-            <button
-              type="button"
               onClick={() => handleNavigate('account')}
-              className="hover:text-[#16241C] cursor-pointer"
+              className={`cursor-pointer ${activePage === 'account' ? 'hover:text-[#1E1D1A]' : 'hover:text-[#16241C]'}`}
             >
-              Customer Portal
+              Customer Account
             </button>
           </div>
         </div>

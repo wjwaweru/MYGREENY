@@ -6,12 +6,14 @@ interface ProductCardProps {
   product: Product;
   onAddToCart: (product: Product) => void;
   onSelectProduct: (product: Product) => void;
+  theme?: 'home' | 'catalog';
 }
 
 export default function ProductCard({
   product,
   onAddToCart,
   onSelectProduct,
+  theme = 'home',
 }: ProductCardProps) {
   // Interactive JavaScript rollover state (mouse hover, keyboard focus, or touch toggle)
   const [isRolledOver, setIsRolledOver] = useState(false);
@@ -38,7 +40,11 @@ export default function ProductCard({
     <article
       onMouseEnter={() => setIsRolledOver(true)}
       onMouseLeave={() => setIsRolledOver(false)}
-      className="group flex flex-col bg-white border border-[#16241C]/10 rounded-xl overflow-hidden transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-md"
+      className={`group flex flex-col border rounded-xl overflow-hidden transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-md ${
+        theme === 'catalog'
+          ? 'bg-[#F7F9F7] border-[#16241C]/12'
+          : 'bg-white border-[#16241C]/10'
+      }`}
     >
       {/* 4:3 Image Frame with JavaScript Interactive Rollover Overlay */}
       <div
@@ -115,7 +121,9 @@ export default function ProductCard({
             <button
               type="button"
               onClick={() => onSelectProduct(product)}
-              className="text-left hover:text-[#1B5E3A] transition-colors cursor-pointer"
+              className={`text-left transition-colors cursor-pointer ${
+                theme === 'catalog' ? 'hover:text-[#254D3D]' : 'hover:text-[#1B5E3A]'
+              }`}
             >
               {product.name}
             </button>
@@ -155,6 +163,8 @@ export default function ProductCard({
             className={`inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed ${
               justAdded
                 ? 'bg-[#16241C] text-white'
+                : theme === 'catalog'
+                ? 'bg-[#254D3D] hover:bg-[#1B3B2E] text-white'
                 : 'bg-[#1B5E3A] hover:bg-[#14472C] text-white'
             }`}
           >

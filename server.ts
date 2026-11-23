@@ -473,7 +473,7 @@ app.post('/api/orders', attachOptionalSession, (req: AuthenticatedRequest, res: 
           deliveryArea,
           paymentMethod,
           totalKes,
-          'Confirmed — Preparing Harvest Crate'
+          'Order Placed'
         );
 
       const orderId = Number(orderRes.lastInsertRowid);
@@ -500,7 +500,7 @@ app.post('/api/orders', attachOptionalSession, (req: AuthenticatedRequest, res: 
         total_kes: totalKes,
         payment_method: paymentMethod,
         delivery_area: deliveryArea,
-        status: 'Confirmed — Preparing Harvest Crate',
+        status: 'Order Placed',
         items: verifiedItems,
       };
     });
