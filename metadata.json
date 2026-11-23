@@ -1,0 +1,6 @@
+{
+  "name": "Mama Mboga Digital",
+  "description": "N-tier neighborhood farm-to-kitchen e-commerce prototype and CIT 3301 / CIT 3304 e-business strategy & security platform.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

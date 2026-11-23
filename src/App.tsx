@@ -1,0 +1,235 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ */
+import { useCallback, useEffect, useState } from 'react';
+import AuthAccountView from './components/AuthAccountView';
+import CartDrawer from './components/CartDrawer';
+import CatalogView from './components/CatalogView';
+import HomeView from './components/HomeView';
+import Navbar from './components/Navbar';
+import NTierDatabaseView from './components/NTierDatabaseView';
+import ProductDetailModal from './components/ProductDetailModal';
+import StrategyReportView from './components/StrategyReportView';
+import { CartItem, OrderRecord, PageView, Product, UserProfile } from './types';
+
+export default function App() {
+  const [activePage, setActivePage] = useState<PageView>('home');
+  const [products, setProducts] = useState<Product[]>([]);
+  const [productsLoading, setProductsLoading] = useState(true);
+  const [productsError, setProductsError] = useState<string | null>(null);
+
+  const [cart, setCart] = useState<CartItem[]>([]);
+  const [isCartOpen, setIsCartOpen] = useState(false);
+  const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
+
+  // Auth session token kept strictly in React memory (never localStorage)
+  const [sessionToken, setSessionToken] = useState<string | null>(null);
+  const [user, setUser] = useState<UserProfile | null>(null);
+  const [orders, setOrders] = useState<OrderRecord[]>([]);
+
+  const fetchProducts = useCallback(async () => {
+    setProductsLoading(true);
+    setProductsError(null);
+    try {
+      const response = await fetch('/api/products');
+      const data = await response.json();
+      if (!response.ok) {
+        setProductsError(data.error || 'Could not load produce catalog.');
+        return;
+      }
+      setProducts(data.products || []);
+    } catch {
+      setProductsError('Unable to reach produce catalog API.');
+    } finally {
+      setProductsLoading(false);
+    }
+  }, []);
+
+  const fetchAccountProfile = useCallback(async (token: string) => {
+    try {
+      const response = await fetch('/api/auth/me', {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      if (!response.ok) return;
+      const data = await response.json();
+      if (data.user) setUser(data.user);
+      if (Array.isArray(data.orders)) setOrders(data.orders);
+    } catch {
+      // Ignore silent refresh failures
+    }
+  }, []);
+
+  useEffect(() => {
+    void fetchProducts();
+  }, [fetchProducts]);
+
+  const handleNavigate = (page: PageView) => {
+    setActivePage(page);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleAddToCart = (product: Product, quantity = 1) => {
+    setCart((prev) => {
+      const existing = prev.find((item) => item.product.id === product.id);
+      if (existing) {
+        const nextQty = Math.min(product.stock_qty, existing.quantity + quantity);
+        return prev.map((item) =>
+          item.product.id === product.id ? { ...item, quantity: nextQty } : item
+        );
+      }
+      return [...prev, { product, quantity: Math.min(product.stock_qty, quantity) }];
+    });
+  };
+
+  const handleUpdateQty = (productId: number, delta: number) => {
+    setCart((prev) =>
+      prev
+        .map((item) => {
+          if (item.product.id !== productId) return item;
+          const next = item.quantity + delta;
+          if (next <= 0) return null;
+          return { ...item, quantity: Math.min(item.product.stock_qty, next) };
+        })
+        .filter((item): item is CartItem => item !== null)
+    );
+  };
+
+  const handleRemoveItem = (productId: number) => {
+    setCart((prev) => prev.filter((item) => item.product.id !== productId));
+  };
+
+  const handleAuthSuccess = (token: string, nextUser: UserProfile) => {
+    setSessionToken(token);
+    setUser(nextUser);
+    void fetchAccountProfile(token);
+  };
+
+  const handleLogout = () => {
+    setSessionToken(null);
+    setUser(null);
+    setOrders([]);
+  };
+
+  const handleOrderSuccess = () => {
+    setCart([]);
+    void fetchProducts();
+    if (sessionToken) {
+      void fetchAccountProfile(sessionToken);
+    }
+  };
+
+  const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+
+  return (
+    <div className="min-h-screen flex flex-col bg-[#FAF9F6] text-[#16241C]">
+      <Navbar
+        activePage={activePage}
+        onNavigate={handleNavigate}
+        cartCount={cartCount}
+        onOpenCart={() => setIsCartOpen(true)}
+        user={user}
+      />
+
+      <main className="flex-1">
+        {activePage === 'home' && (
+          <HomeView
+            products={products}
+            loading={productsLoading}
+            onNavigate={handleNavigate}
+            onAddToCart={(p) => handleAddToCart(p, 1)}
+            onSelectProduct={setSelectedProduct}
+          />
+        )}
+
+        {activePage === 'catalog' && (
+          <CatalogView
+            products={products}
+            loading={productsLoading}
+            error={productsError}
+            onRefresh={() => void fetchProducts()}
+            onAddToCart={(p) => handleAddToCart(p, 1)}
+            onSelectProduct={setSelectedProduct}
+          />
+        )}
+
+        {activePage === 'report' && <StrategyReportView />}
+
+        {activePage === 'ntier' && (
+          <NTierDatabaseView onNavigate={handleNavigate} />
+        )}
+
+        {activePage === 'account' && (
+          <AuthAccountView
+            user={user}
+            orders={orders}
+            onAuthSuccess={handleAuthSuccess}
+            onLogout={handleLogout}
+            onNavigate={handleNavigate}
+          />
+        )}
+      </main>
+
+      <footer className="border-t border-[#16241C]/10 bg-white py-8 mt-12 no-print">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#536358]">
+          <div>
+            <p className="font-display text-sm font-semibold text-[#16241C]">
+              Mama Mboga Digital
+            </p>
+            <p className="mt-1">
+              CIT 3301 E-Commerce Prototype &amp; CIT 3304 Strategy Plan · Kilimani, Nairobi
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-5">
+            <button
+              type="button"
+              onClick={() => handleNavigate('catalog')}
+              className="hover:text-[#16241C] cursor-pointer"
+            >
+              Produce Catalog
+            </button>
+            <button
+              type="button"
+              onClick={() => handleNavigate('report')}
+              className="hover:text-[#16241C] cursor-pointer"
+            >
+              Strategy &amp; Security Report
+            </button>
+            <button
+              type="button"
+              onClick={() => handleNavigate('ntier')}
+              className="hover:text-[#16241C] cursor-pointer"
+            >
+              SQL &amp; PHP Inspector
+            </button>
+            <button
+              type="button"
+              onClick={() => handleNavigate('account')}
+              className="hover:text-[#16241C] cursor-pointer"
+            >
+              Customer Portal
+            </button>
+          </div>
+        </div>
+      </footer>
+
+      <ProductDetailModal
+        product={selectedProduct}
+        onClose={() => setSelectedProduct(null)}
+        onAddToCart={handleAddToCart}
+      />
+
+      <CartDrawer
+        isOpen={isCartOpen}
+        onClose={() => setIsCartOpen(false)}
+        items={cart}
+        user={user}
+        sessionToken={sessionToken}
+        onUpdateQty={handleUpdateQty}
+        onRemoveItem={handleRemoveItem}
+        onOrderSuccess={handleOrderSuccess}
+      />
+    </div>
+  );
+}
