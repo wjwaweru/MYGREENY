@@ -29,11 +29,11 @@ export default function HomeView({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
           <div className="lg:col-span-5 flex flex-col justify-between py-2">
             <div>
-              <p className="text-xs font-medium uppercase tracking-wider text-[#1B5E3A]">
+              <p className="text-xs font-medium uppercase tracking-wider text-[#8F5136]">
                 Kilimani &amp; Kileleshwa · Same-Day Harvest
               </p>
               <h1
-                className="mt-3 font-display font-semibold text-[#16241C] tracking-tight leading-[1.08]"
+                className="mt-3 font-display font-semibold text-[#1A241E] tracking-tight leading-[1.08]"
                 style={{
                   fontSize: 'clamp(2.25rem, 3.8vw, 3.4rem)',
                   textWrap: 'balance',
@@ -41,10 +41,10 @@ export default function HomeView({
               >
                 Your neighborhood mama mboga, weighed and delivered digitally.
               </h1>
-              <p className="mt-5 text-base text-[#536358] leading-relaxed max-w-prose">
-                Mama Amina’s Soko connects Limuru, Mwea, and Murang’a smallholder harvests
+              <p className="mt-5 text-base text-[#4E5D52] leading-relaxed max-w-prose">
+                Mama Mboga Digital connects Limuru, Mwea, and Murang’a smallholder harvests
                 directly to your kitchen counter in 90 minutes—backed by transparent
-                digital scales, M-Pesa STK Push, and live inventory control.
+                digital scales, pay-on-delivery convenience, and live stock availability.
               </p>
             </div>
 
@@ -52,7 +52,7 @@ export default function HomeView({
               <button
                 type="button"
                 onClick={() => onNavigate('catalog')}
-                className="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-white bg-[#1B5E3A] hover:bg-[#14472C] rounded-lg transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-white bg-[#3A5A40] hover:bg-[#2C4631] rounded-lg transition-colors cursor-pointer"
               >
                 <span>Shop Fresh Catalog</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -61,7 +61,7 @@ export default function HomeView({
               <button
                 type="button"
                 onClick={() => onNavigate('account')}
-                className="px-5 py-3 text-sm font-semibold text-[#16241C] bg-[#F2F0EB] hover:bg-[#E7E4DC] rounded-lg transition-colors cursor-pointer"
+                className="px-5 py-3 text-sm font-semibold text-[#1A241E] bg-[#EDE9DF] hover:bg-[#E1DBD0] rounded-lg transition-colors cursor-pointer"
               >
                 Create Account
               </button>
@@ -69,24 +69,24 @@ export default function HomeView({
           </div>
 
           <div className="lg:col-span-7">
-            <div className="relative h-full min-h-[280px] sm:min-h-[360px] rounded-2xl overflow-hidden bg-[#F2F0EB] border border-[#16241C]/10">
+            <div className="relative h-full min-h-[280px] sm:min-h-[360px] rounded-2xl overflow-hidden bg-[#EDE9DF] border border-[#1A241E]/10">
               {!heroImgFailed ? (
                 <img
                   src={HERO_IMAGE_PATH}
-                  alt="Mama Amina’s Soko fresh produce stand in morning sunlight"
+                  alt="Fresh neighborhood produce stand in morning sunlight"
                   referrerPolicy="no-referrer"
                   onError={() => setHeroImgFailed(true)}
                   className="w-full h-full object-cover"
                 />
               ) : (
-                <div className="w-full h-full flex flex-col items-center justify-center p-10 text-center text-[#536358]">
-                  <Sprout className="w-10 h-10 mb-3 text-[#1B5E3A]" />
-                  <p className="font-display text-xl text-[#16241C]">
-                    Mama Amina’s Fresh Produce Stall
+                <div className="w-full h-full flex flex-col items-center justify-center p-10 text-center text-[#4E5D52]">
+                  <Sprout className="w-10 h-10 mb-3 text-[#3A5A40]" />
+                  <p className="font-display text-xl text-[#1A241E]">
+                    Mama Mboga Digital Fresh Produce Stand
                   </p>
                 </div>
               )}
-              <div className="absolute inset-x-0 bottom-0 p-5 bg-gradient-to-t from-[#111D16]/85 via-[#111D16]/40 to-transparent text-white">
+              <div className="absolute inset-x-0 bottom-0 p-5 bg-gradient-to-t from-[#162019]/85 via-[#162019]/40 to-transparent text-white">
                 <p className="text-xs font-medium text-white/90">
                   Morning Dispatch · Limuru Greens &amp; Mwea Tomatoes
                 </p>
@@ -96,37 +96,37 @@ export default function HomeView({
         </div>
 
         {/* Full-Width 4-Column Operations KPI Strip */}
-        <div className="mt-10 grid grid-cols-2 lg:grid-cols-4 gap-4 border-y border-[#16241C]/10 py-6">
+        <div className="mt-10 grid grid-cols-2 lg:grid-cols-4 gap-4 border-y border-[#1A241E]/10 py-6">
           <div>
-            <p className="font-mono tabular-nums text-xl font-semibold text-[#16241C]">
+            <p className="font-mono tabular-nums text-xl font-semibold text-[#1A241E]">
               90 min
             </p>
-            <p className="mt-1 text-xs text-[#536358]">
+            <p className="mt-1 text-xs text-[#4E5D52]">
               Average Kilimani &amp; Kileleshwa rider dispatch
             </p>
           </div>
           <div>
-            <p className="font-mono tabular-nums text-xl font-semibold text-[#16241C]">
+            <p className="font-mono tabular-nums text-xl font-semibold text-[#1A241E]">
               05:30 EAT
             </p>
-            <p className="mt-1 text-xs text-[#536358]">
+            <p className="mt-1 text-xs text-[#4E5D52]">
               Daily farm-gate arrival from partner cooperatives
             </p>
           </div>
           <div>
-            <p className="font-mono tabular-nums text-xl font-semibold text-[#16241C]">
+            <p className="font-mono tabular-nums text-xl font-semibold text-[#1A241E]">
               100%
             </p>
-            <p className="mt-1 text-xs text-[#536358]">
+            <p className="mt-1 text-xs text-[#4E5D52]">
               Digital scale net-weight verification per bundle
             </p>
           </div>
           <div>
-            <p className="font-mono tabular-nums text-xl font-semibold text-[#16241C]">
-              M-Pesa STK
+            <p className="font-mono tabular-nums text-xl font-semibold text-[#1A241E]">
+              Pay on Delivery
             </p>
-            <p className="mt-1 text-xs text-[#536358]">
-              Instant mobile checkout · Free delivery above KES 1,000
+            <p className="mt-1 text-xs text-[#4E5D52]">
+              M-Pesa or Cash at your door · Free above KES 1,000
             </p>
           </div>
         </div>
@@ -136,13 +136,13 @@ export default function HomeView({
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
           <div>
-            <p className="text-xs font-medium uppercase tracking-wider text-[#1B5E3A]">
+            <p className="text-xs font-medium uppercase tracking-wider text-[#8F5136]">
               Today’s Fresh Harvest
             </p>
-            <h2 className="mt-1.5 font-display text-2xl sm:text-3xl font-semibold text-[#16241C]">
+            <h2 className="mt-1.5 font-display text-2xl sm:text-3xl font-semibold text-[#1A241E]">
               Signature Kitchen Produce
             </h2>
-            <p className="mt-1.5 text-sm text-[#536358]">
+            <p className="mt-1.5 text-sm text-[#4E5D52]">
               Hover or tap the eye icon on any produce photo to inspect farm origin and harvest freshness.
             </p>
           </div>
@@ -150,7 +150,7 @@ export default function HomeView({
           <button
             type="button"
             onClick={() => onNavigate('catalog')}
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#1B5E3A] hover:text-[#14472C] whitespace-nowrap cursor-pointer"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#3A5A40] hover:text-[#2C4631] whitespace-nowrap cursor-pointer"
           >
             <span>Filter Full Catalog</span>
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -162,7 +162,7 @@ export default function HomeView({
             {[1, 2, 3].map((idx) => (
               <div
                 key={idx}
-                className="h-96 rounded-xl bg-[#F2F0EB] animate-pulse border border-[#16241C]/8"
+                className="h-96 rounded-xl bg-[#EDE9DF] animate-pulse border border-[#1A241E]/8"
               />
             ))}
           </div>
@@ -182,47 +182,47 @@ export default function HomeView({
 
       {/* Section 3: Neighborhood Value Pillars */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-[#F2F0EB] border border-[#16241C]/10 rounded-2xl p-6 sm:p-10">
+        <div className="bg-[#EDE9DF] border border-[#1A241E]/10 rounded-2xl p-6 sm:p-10">
           <div className="max-w-2xl">
-            <p className="text-xs font-medium uppercase tracking-wider text-[#1B5E3A]">
+            <p className="text-xs font-medium uppercase tracking-wider text-[#8F5136]">
               Farm-to-Kitchen Standard
             </p>
-            <h2 className="mt-2 font-display text-2xl sm:text-3xl font-semibold text-[#16241C]">
+            <h2 className="mt-2 font-display text-2xl sm:text-3xl font-semibold text-[#1A241E]">
               Why households choose Mama Mboga Digital over roadside guesswork
             </h2>
           </div>
 
           <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-8">
             <div>
-              <p className="font-mono text-xs font-medium text-[#1B5E3A]">01. Fair Weight &amp; Traceability</p>
-              <h3 className="mt-2 text-base font-semibold text-[#16241C]">
+              <p className="font-mono text-xs font-medium text-[#3A5A40]">01. Fair Weight &amp; Traceability</p>
+              <h3 className="mt-2 text-base font-semibold text-[#1A241E]">
                 Verified farm-gate batches
               </h3>
-              <p className="mt-2 text-sm text-[#536358] leading-relaxed">
+              <p className="mt-2 text-sm text-[#4E5D52] leading-relaxed">
                 Every tomato punnet and greens bundle is weighed digitally and tagged with its
                 morning harvest window and cooperative origin.
               </p>
             </div>
 
             <div>
-              <p className="font-mono text-xs font-medium text-[#1B5E3A]">02. Live Stock &amp; Rewards</p>
-              <h3 className="mt-2 text-base font-semibold text-[#16241C]">
+              <p className="font-mono text-xs font-medium text-[#3A5A40]">02. Live Stock &amp; Rewards</p>
+              <h3 className="mt-2 text-base font-semibold text-[#1A241E]">
                 Zero wasted morning trips
               </h3>
-              <p className="mt-2 text-sm text-[#536358] leading-relaxed">
+              <p className="mt-2 text-sm text-[#4E5D52] leading-relaxed">
                 Real-time stock availability prevents out-of-stock surprises, while registered
                 shoppers earn Mboga Loyalty Points on every basket.
               </p>
             </div>
 
             <div>
-              <p className="font-mono text-xs font-medium text-[#1B5E3A]">03. Secure Checkout</p>
-              <h3 className="mt-2 text-base font-semibold text-[#16241C]">
-                M-Pesa STK &amp; protected accounts
+              <p className="font-mono text-xs font-medium text-[#3A5A40]">03. Flexible Checkout</p>
+              <h3 className="mt-2 text-base font-semibold text-[#1A241E]">
+                Pay on delivery &amp; order tracking
               </h3>
-              <p className="mt-2 text-sm text-[#536358] leading-relaxed">
-                Pay seamlessly with M-Pesa STK Push or card, with encrypted customer accounts
-                and private delivery profile handling.
+              <p className="mt-2 text-sm text-[#4E5D52] leading-relaxed">
+                Settle via M-Pesa or Cash when your rider arrives, and follow every basket
+                from packing to doorstep delivery in your account.
               </p>
             </div>
           </div>

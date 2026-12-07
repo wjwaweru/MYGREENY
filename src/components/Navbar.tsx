@@ -44,34 +44,34 @@ export default function Navbar({
     }
   > = {
     home: {
-      bar: 'bg-[#FAF9F6]/95 border-[#16241C]/10',
-      text: 'text-[#16241C]',
-      navMuted: 'text-[#536358]',
-      underline: 'bg-[#1B5E3A]',
-      cta: 'bg-[#1B5E3A] hover:bg-[#14472C]',
-      mobileBg: 'bg-[#FAF9F6] border-[#16241C]/10',
-      mobileActive: 'bg-[#1B5E3A]/10 text-[#1B5E3A]',
-      mobileHover: 'hover:bg-[#F2F0EB]',
+      bar: 'bg-[#F7F5EF]/95 border-[#1A241E]/10',
+      text: 'text-[#1A241E]',
+      navMuted: 'text-[#4E5D52]',
+      underline: 'bg-[#3A5A40]',
+      cta: 'bg-[#3A5A40] hover:bg-[#2C4631]',
+      mobileBg: 'bg-[#F7F5EF] border-[#1A241E]/10',
+      mobileActive: 'bg-[#3A5A40]/12 text-[#3A5A40]',
+      mobileHover: 'hover:bg-[#EDE9DF]',
     },
     catalog: {
-      bar: 'bg-[#E7ECE8]/95 border-[#16241C]/12',
-      text: 'text-[#16241C]',
-      navMuted: 'text-[#45564B]',
-      underline: 'bg-[#254D3D]',
-      cta: 'bg-[#254D3D] hover:bg-[#1B3B2E]',
-      mobileBg: 'bg-[#E7ECE8] border-[#16241C]/12',
-      mobileActive: 'bg-[#254D3D]/12 text-[#254D3D]',
-      mobileHover: 'hover:bg-[#DAE2DC]',
+      bar: 'bg-[#E2E8E5]/95 border-[#172321]/12',
+      text: 'text-[#172321]',
+      navMuted: 'text-[#425451]',
+      underline: 'bg-[#264E4A]',
+      cta: 'bg-[#264E4A] hover:bg-[#1C3B38]',
+      mobileBg: 'bg-[#E2E8E5] border-[#172321]/12',
+      mobileActive: 'bg-[#264E4A]/12 text-[#264E4A]',
+      mobileHover: 'hover:bg-[#D4DDD9]',
     },
     account: {
-      bar: 'bg-[#EBE8E1]/95 border-[#1E1D1A]/12',
-      text: 'text-[#1E1D1A]',
-      navMuted: 'text-[#57524A]',
-      underline: 'bg-[#56483C]',
-      cta: 'bg-[#56483C] hover:bg-[#3F342B]',
-      mobileBg: 'bg-[#EBE8E1] border-[#1E1D1A]/12',
-      mobileActive: 'bg-[#56483C]/12 text-[#56483C]',
-      mobileHover: 'hover:bg-[#DFDBD2]',
+      bar: 'bg-[#ECE5DD]/95 border-[#211C18]/12',
+      text: 'text-[#211C18]',
+      navMuted: 'text-[#5B5047]',
+      underline: 'bg-[#7A4633]',
+      cta: 'bg-[#7A4633] hover:bg-[#5E3425]',
+      mobileBg: 'bg-[#ECE5DD] border-[#211C18]/12',
+      mobileActive: 'bg-[#7A4633]/12 text-[#7A4633]',
+      mobileHover: 'hover:bg-[#E1D7CC]',
     },
   };
 
@@ -84,7 +84,7 @@ export default function Navbar({
         <button
           type="button"
           onClick={() => handleNav('home')}
-          className={`font-display text-xl font-semibold tracking-tight whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1B5E3A] rounded-sm ${theme.text}`}
+          className={`font-display text-xl font-semibold tracking-tight whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3A5A40] rounded-sm ${theme.text}`}
         >
           Mama Mboga Digital
         </button>
@@ -101,7 +101,7 @@ export default function Navbar({
                 key={item.id}
                 type="button"
                 onClick={() => handleNav(item.id)}
-                className={`relative py-1 whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1B5E3A] rounded-sm ${
+                className={`relative py-1 whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3A5A40] rounded-sm ${
                   isActive ? `${theme.text} font-semibold` : `hover:${theme.text}`
                 }`}
               >
@@ -122,7 +122,7 @@ export default function Navbar({
           <button
             type="button"
             onClick={onOpenCart}
-            className={`inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold text-white rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1B5E3A] ${theme.cta}`}
+            className={`inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold text-white rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A5A40] ${theme.cta}`}
           >
             <ShoppingBag className="w-4 h-4" aria-hidden="true" />
             <span>Basket</span>

@@ -63,22 +63,22 @@ export default function OrderTracker({
   return (
     <div
       aria-label={`Track order ${orderCode}`}
-      className="mt-4 pt-4 border-t border-[#1E1D1A]/10"
+      className="mt-4 pt-4 border-t border-[#211C18]/10"
     >
       <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
         <div className="flex items-center gap-2">
-          <span className="text-[11px] font-semibold uppercase tracking-wider text-[#56483C]">
+          <span className="text-[11px] font-semibold uppercase tracking-wider text-[#7A4633]">
             Track Order
           </span>
-          <span aria-hidden="true" className="text-[#57524A]/50">
+          <span aria-hidden="true" className="text-[#5B5047]/50">
             ·
           </span>
-          <span className="text-xs font-medium text-[#1E1D1A]">
+          <span className="text-xs font-medium text-[#211C18]">
             {activeStep.detail} ({deliveryArea})
           </span>
         </div>
 
-        <span className="font-mono tabular-nums text-[11px] font-semibold text-[#56483C]">
+        <span className="font-mono tabular-nums text-[11px] font-semibold text-[#7A4633]">
           Step {currentStepIndex + 1} of {ORDER_TRACKING_STEPS.length} · {progressPercent}%
         </span>
       </div>
@@ -91,10 +91,10 @@ export default function OrderTracker({
         aria-valuemax={100}
         aria-valuenow={progressPercent}
         aria-valuetext={`${activeStep.label}: ${progressPercent}%`}
-        className="w-full h-2 bg-[#DFDBD2] rounded-full overflow-hidden mb-4"
+        className="w-full h-2 bg-[#E1D7CC] rounded-full overflow-hidden mb-4"
       >
         <div
-          className="h-full bg-[#56483C] rounded-full transition-all duration-300 ease-out"
+          className="h-full bg-[#7A4633] rounded-full transition-all duration-300 ease-out"
           style={{ width: `${progressPercent}%` }}
         />
       </div>
@@ -113,19 +113,19 @@ export default function OrderTracker({
               aria-current={isCurrent ? 'step' : undefined}
               className={`flex items-start gap-2.5 p-2.5 rounded-lg border transition-colors ${
                 isCurrent
-                  ? 'bg-[#EBE8E1] border-[#56483C]/35'
+                  ? 'bg-[#ECE5DD] border-[#7A4633]/35'
                   : isCompleted
-                  ? 'bg-[#F3F0EA] border-[#1E1D1A]/10'
-                  : 'bg-transparent border-[#1E1D1A]/8 opacity-70'
+                  ? 'bg-[#F4EFE9] border-[#211C18]/10'
+                  : 'bg-transparent border-[#211C18]/8 opacity-70'
               }`}
             >
               <span
                 className={`mt-0.5 w-6 h-6 rounded-full flex items-center justify-center shrink-0 ${
                   isCompleted || isDoneFinal
-                    ? 'bg-[#56483C] text-white'
+                    ? 'bg-[#7A4633] text-white'
                     : isCurrent
-                    ? 'bg-[#56483C] text-white ring-4 ring-[#56483C]/15'
-                    : 'bg-[#DFDBD2] text-[#57524A]'
+                    ? 'bg-[#7A4633] text-white ring-4 ring-[#7A4633]/15'
+                    : 'bg-[#E1D7CC] text-[#5B5047]'
                 }`}
               >
                 {isCompleted ? (
@@ -138,12 +138,12 @@ export default function OrderTracker({
               <div className="min-w-0">
                 <p
                   className={`text-xs font-semibold leading-tight ${
-                    isCurrent || isCompleted ? 'text-[#1E1D1A]' : 'text-[#57524A]'
+                    isCurrent || isCompleted ? 'text-[#211C18]' : 'text-[#5B5047]'
                   }`}
                 >
                   {step.label}
                 </p>
-                <p className="mt-0.5 text-[11px] text-[#57524A] leading-snug">
+                <p className="mt-0.5 text-[11px] text-[#5B5047] leading-snug">
                   {isCurrent
                     ? 'In progress'
                     : isCompleted

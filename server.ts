@@ -6,7 +6,6 @@
 import crypto from 'crypto';
 import dotenv from 'dotenv';
 import express, { NextFunction, Request, Response } from 'express';
-import fs from 'fs';
 import path from 'path';
 import { createServer as createViteServer } from 'vite';
 import db, { initializeDatabase } from './server/db';
@@ -528,99 +527,6 @@ app.post('/api/orders', attachOptionalSession, (req: AuthenticatedRequest, res: 
     console.error('Order creation error:', error);
     res.status(500).json({ error: 'Unable to submit order right now.' });
   }
-});
-
-/**
- * GET /api/ntier/inspect
- * Live read-only SQL database inspector for CIT 3301 classroom demonstration.
- * Explicitly omits password_hash and salt columns from users projection.
- */
-app.get('/api/ntier/inspect', (_req: Request, res: Response) => {
-  try {
-    const users = db
-      .prepare(
-        'SELECT id, full_name, email, phone, neighborhood, loyalty_points, created_at FROM users ORDER BY id DESC LIMIT 25'
-      )
-      .all();
-
-    const products = db
-      .prepare(
-        'SELECT id, sku, name, category, price_kes, stock_qty, reorder_level, farm_origin FROM products ORDER BY id ASC'
-      )
-      .all();
-
-    const orders = db
-      .prepare(
-        'SELECT id, order_code, customer_name, delivery_area, payment_method, total_kes, status, created_at FROM orders ORDER BY id DESC LIMIT 15'
-      )
-      .all();
-
-    const counts = {
-      users: (db.prepare('SELECT COUNT(*) AS c FROM users').get() as { c: number }).c,
-      products: (db.prepare('SELECT COUNT(*) AS c FROM products').get() as { c: number }).c,
-      orders: (db.prepare('SELECT COUNT(*) AS c FROM orders').get() as { c: number }).c,
-    };
-
-    res.json({ counts, users, products, orders });
-  } catch (error) {
-    console.error('Database inspect error:', error);
-    res.status(500).json({ error: 'Failed to inspect database tables.' });
-  }
-});
-
-const PHP_SOURCE_ALLOWLIST = [
-  { path: 'database/mama_mboga.sql', tier: 'Tier 3 · MySQL Database Schema & Seed' },
-  { path: 'config/database.php', tier: 'Tier 3 · PDO MySQL Connection & Security Helpers' },
-  { path: 'index.php', tier: 'Tier 1 · Responsive Home Page (Dynamic Featured SELECT)' },
-  { path: 'catalog.php', tier: 'Tier 1/3 · Dynamic Product Catalog & Category Filter' },
-  { path: 'register.php', tier: 'Tier 2/3 · Secure POST Registration & MySQL INSERT' },
-  { path: 'login.php', tier: 'Tier 2 · Secure POST Login & PHP Sessions' },
-  { path: 'logout.php', tier: 'Tier 2 · PHP Session Destruction' },
-  { path: 'dashboard.php', tier: 'Tier 2 · Protected Session Dashboard' },
-  { path: 'includes/header.php', tier: 'Tier 1 · Shared Session-Aware Navigation Header' },
-  { path: 'includes/footer.php', tier: 'Tier 1 · Shared Footer & Script Loader' },
-  { path: 'assets/js/validation.js', tier: 'Tier 1 · JS Image Rollovers & Form Validation' },
-  { path: 'assets/css/styles.css', tier: 'Tier 1 · Responsive CSS Grid Stylesheet' },
-  { path: 'README.md', tier: 'XAMPP / LAMP Setup Guide' },
-];
-
-/**
- * GET /api/php-files
- * Reads the real XAMPP-ready PHP/MySQL/HTML/CSS/JS source files from /mama-mboga-php/.
- */
-app.get('/api/php-files', (_req: Request, res: Response) => {
-  try {
-    const baseDir = path.resolve(process.cwd(), 'mama-mboga-php');
-    const files = PHP_SOURCE_ALLOWLIST.map((entry) => {
-      const resolvedPath = path.resolve(baseDir, entry.path);
-      if (!resolvedPath.startsWith(baseDir + path.sep) || !fs.existsSync(resolvedPath)) {
-        return null;
-      }
-      return {
-        path: entry.path,
-        tier: entry.tier,
-        content: fs.readFileSync(resolvedPath, 'utf8'),
-      };
-    }).filter((item): item is { path: string; tier: string; content: string } => item !== null);
-
-    res.json({ files });
-  } catch (error) {
-    console.error('Error reading PHP source files:', error);
-    res.status(500).json({ error: 'Unable to load PHP/MySQL source files.' });
-  }
-});
-
-/**
- * GET /api/php-bundle.zip
- * Serves the complete packaged PHP + MySQL + HTML/CSS/JS project archive.
- */
-app.get('/api/php-bundle.zip', (_req: Request, res: Response) => {
-  const zipPath = path.resolve(process.cwd(), 'data', 'mama-mboga-php-mysql.zip');
-  if (!fs.existsSync(zipPath)) {
-    res.status(404).json({ error: 'PHP/MySQL archive is not available.' });
-    return;
-  }
-  res.download(zipPath, 'mama-mboga-php-mysql.zip');
 });
 
 async function startServer(): Promise<void> {

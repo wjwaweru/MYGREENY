@@ -72,7 +72,7 @@ export default function AuthAccountView({
       nextErrors.fullName = 'Full name cannot be blank (minimum 2 characters).';
     }
     if (!EMAIL_PATTERN.test(email.trim())) {
-      nextErrors.email = 'Enter a valid email address (e.g. wanjiku@example.co.ke).';
+      nextErrors.email = 'Enter a valid email address (e.g. you@example.co.ke).';
     }
     const cleanPhone = phone.replace(/\s+/g, '');
     if (!KENYA_PHONE_PATTERN.test(cleanPhone)) {
@@ -201,33 +201,33 @@ export default function AuthAccountView({
     return (
       <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
         {successBanner && (
-          <div className="mb-6 p-4 rounded-xl bg-[#56483C]/10 border border-[#56483C]/20 flex items-start gap-3 text-sm text-[#1E1D1A]">
-            <CheckCircle2 className="w-5 h-5 text-[#56483C] shrink-0 mt-0.5" />
+          <div className="mb-6 p-4 rounded-xl bg-[#7A4633]/10 border border-[#7A4633]/20 flex items-start gap-3 text-sm text-[#211C18]">
+            <CheckCircle2 className="w-5 h-5 text-[#7A4633] shrink-0 mt-0.5" />
             <div className="flex-1">
               <p className="font-semibold">{successBanner}</p>
             </div>
           </div>
         )}
 
-        <div className="bg-[#FBF9F5] border border-[#1E1D1A]/12 rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+        <div className="bg-[#FAF7F3] border border-[#211C18]/12 rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
           <div>
-            <p className="text-xs font-medium uppercase tracking-wider text-[#56483C]">
+            <p className="text-xs font-medium uppercase tracking-wider text-[#7A4633]">
               Customer Profile Active
             </p>
-            <h1 className="mt-1.5 font-display text-2xl sm:text-3xl font-semibold text-[#1E1D1A]">
+            <h1 className="mt-1.5 font-display text-2xl sm:text-3xl font-semibold text-[#211C18]">
               {user.full_name}
             </h1>
-            <p className="mt-1 text-sm text-[#57524A]">
+            <p className="mt-1 text-sm text-[#5B5047]">
               {user.email} · {user.phone} · {user.neighborhood}
             </p>
           </div>
 
           <div className="flex items-center gap-4">
-            <div className="px-4 py-2.5 bg-[#DFDBD2] rounded-xl text-right">
-              <p className="text-[11px] uppercase tracking-wider text-[#57524A]">
+            <div className="px-4 py-2.5 bg-[#E1D7CC] rounded-xl text-right">
+              <p className="text-[11px] uppercase tracking-wider text-[#5B5047]">
                 Mboga CRM Points
               </p>
-              <p className="font-mono tabular-nums text-lg font-semibold text-[#56483C]">
+              <p className="font-mono tabular-nums text-lg font-semibold text-[#7A4633]">
                 {user.loyalty_points} pts
               </p>
             </div>
@@ -235,7 +235,7 @@ export default function AuthAccountView({
             <button
               type="button"
               onClick={onLogout}
-              className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold text-[#1E1D1A] bg-[#DFDBD2] hover:bg-[#D2CDC3] rounded-lg transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold text-[#211C18] bg-[#E1D7CC] hover:bg-[#D5C8BA] rounded-lg transition-colors cursor-pointer"
             >
               <LogOut className="w-4 h-4" />
               <span>Sign Out</span>
@@ -244,15 +244,15 @@ export default function AuthAccountView({
         </div>
 
         {/* Active Orders — Live Track Order Section */}
-        <div className="mt-8 bg-[#FBF9F5] border border-[#1E1D1A]/12 rounded-2xl p-6 sm:p-8">
-          <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#1E1D1A]/10">
+        <div className="mt-8 bg-[#FAF7F3] border border-[#211C18]/12 rounded-2xl p-6 sm:p-8">
+          <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#211C18]/10">
             <div className="flex items-center gap-2.5">
-              <Truck className="w-5 h-5 text-[#56483C]" aria-hidden="true" />
+              <Truck className="w-5 h-5 text-[#7A4633]" aria-hidden="true" />
               <div>
-                <h2 className="font-display text-xl font-semibold text-[#1E1D1A]">
+                <h2 className="font-display text-xl font-semibold text-[#211C18]">
                   Active Orders · Track Order
                 </h2>
-                <p className="text-xs text-[#57524A]">
+                <p className="text-xs text-[#5B5047]">
                   Real-time fulfillment stage from harvest crate packing to doorstep drop-off
                 </p>
               </div>
@@ -264,7 +264,7 @@ export default function AuthAccountView({
                   type="button"
                   onClick={() => void handleRefreshOrders()}
                   disabled={refreshingOrders}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-[#1E1D1A] bg-[#DFDBD2] hover:bg-[#D2CDC3] rounded-lg transition-colors cursor-pointer disabled:opacity-60"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-[#211C18] bg-[#E1D7CC] hover:bg-[#D5C8BA] rounded-lg transition-colors cursor-pointer disabled:opacity-60"
                 >
                   <RefreshCw
                     className={`w-3.5 h-3.5 ${refreshingOrders ? 'animate-spin' : ''}`}
@@ -277,7 +277,7 @@ export default function AuthAccountView({
               <button
                 type="button"
                 onClick={() => onNavigate('catalog')}
-                className="text-xs font-semibold text-[#56483C] hover:underline cursor-pointer"
+                className="text-xs font-semibold text-[#7A4633] hover:underline cursor-pointer"
               >
                 Place New Produce Order →
               </button>
@@ -286,10 +286,10 @@ export default function AuthAccountView({
 
           {activeOrders.length === 0 ? (
             <div className="py-8 text-center">
-              <p className="text-sm font-medium text-[#1E1D1A]">
+              <p className="text-sm font-medium text-[#211C18]">
                 No active orders in transit right now
               </p>
-              <p className="mt-1 text-xs text-[#57524A]">
+              <p className="mt-1 text-xs text-[#5B5047]">
                 When you place a produce basket, its live 4-step tracking progress bar appears
                 here.
               </p>
@@ -299,28 +299,28 @@ export default function AuthAccountView({
               {activeOrders.map((order) => (
                 <article
                   key={order.id}
-                  className="p-5 rounded-xl bg-[#F6F3EC] border border-[#1E1D1A]/12"
+                  className="p-5 rounded-xl bg-[#F5EFE8] border border-[#211C18]/12"
                 >
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div>
-                      <div className="flex flex-wrap items-center gap-2 text-sm font-semibold text-[#1E1D1A]">
+                      <div className="flex flex-wrap items-center gap-2 text-sm font-semibold text-[#211C18]">
                         <span className="font-mono">{order.order_code}</span>
                         <span aria-hidden="true">·</span>
-                        <span className="px-2 py-0.5 text-[11px] font-semibold rounded bg-[#56483C]/12 text-[#56483C]">
+                        <span className="px-2 py-0.5 text-[11px] font-semibold rounded bg-[#7A4633]/12 text-[#7A4633]">
                           {order.status}
                         </span>
                       </div>
-                      <p className="mt-1 text-xs text-[#57524A]">
+                      <p className="mt-1 text-xs text-[#5B5047]">
                         {order.delivery_area} · {order.payment_method} · {order.created_at}
                       </p>
-                      <p className="mt-1.5 text-xs text-[#1E1D1A]">
+                      <p className="mt-1.5 text-xs text-[#211C18]">
                         {order.items
                           .map((i) => `${i.quantity}× ${i.product_name}`)
                           .join(', ')}
                       </p>
                     </div>
 
-                    <p className="font-mono tabular-nums text-base font-semibold text-[#1E1D1A] shrink-0">
+                    <p className="font-mono tabular-nums text-base font-semibold text-[#211C18] shrink-0">
                       KES {order.total_kes.toLocaleString()}
                     </p>
                   </div>
@@ -337,44 +337,44 @@ export default function AuthAccountView({
         </div>
 
         {/* Past / Completed Order History Section */}
-        <div className="mt-6 bg-[#FBF9F5] border border-[#1E1D1A]/12 rounded-2xl p-6 sm:p-8">
-          <div className="flex items-center justify-between gap-4 pb-4 border-b border-[#1E1D1A]/10">
+        <div className="mt-6 bg-[#FAF7F3] border border-[#211C18]/12 rounded-2xl p-6 sm:p-8">
+          <div className="flex items-center justify-between gap-4 pb-4 border-b border-[#211C18]/10">
             <div className="flex items-center gap-2.5">
-              <Package className="w-5 h-5 text-[#56483C]" aria-hidden="true" />
-              <h2 className="font-display text-xl font-semibold text-[#1E1D1A]">
+              <Package className="w-5 h-5 text-[#7A4633]" aria-hidden="true" />
+              <h2 className="font-display text-xl font-semibold text-[#211C18]">
                 Completed Order History
               </h2>
             </div>
-            <span className="font-mono tabular-nums text-xs text-[#57524A]">
+            <span className="font-mono tabular-nums text-xs text-[#5B5047]">
               {completedOrders.length} delivered
             </span>
           </div>
 
           {completedOrders.length === 0 ? (
             <div className="py-8 text-center">
-              <p className="text-sm text-[#57524A]">
+              <p className="text-sm text-[#5B5047]">
                 {orders.length === 0
                   ? 'You have not placed any orders yet. Browse the catalog to schedule a fresh produce delivery.'
                   : 'Your completed deliveries will be archived here once delivered.'}
               </p>
             </div>
           ) : (
-            <div className="divide-y divide-[#1E1D1A]/10">
+            <div className="divide-y divide-[#211C18]/10">
               {completedOrders.map((order) => {
                 const isExpanded = Boolean(expandedOrderIds[order.id]);
                 return (
                   <div key={order.id} className="py-5">
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                       <div>
-                        <div className="flex items-center gap-2 text-sm font-semibold text-[#1E1D1A]">
+                        <div className="flex items-center gap-2 text-sm font-semibold text-[#211C18]">
                           <span className="font-mono">{order.order_code}</span>
                           <span aria-hidden="true">·</span>
-                          <span className="text-[#56483C]">{order.status}</span>
+                          <span className="text-[#7A4633]">{order.status}</span>
                         </div>
-                        <p className="mt-1 text-xs text-[#57524A]">
+                        <p className="mt-1 text-xs text-[#5B5047]">
                           {order.delivery_area} · {order.payment_method} · {order.created_at}
                         </p>
-                        <p className="mt-1.5 text-xs text-[#1E1D1A]">
+                        <p className="mt-1.5 text-xs text-[#211C18]">
                           {order.items
                             .map((i) => `${i.quantity}× ${i.product_name}`)
                             .join(', ')}
@@ -382,14 +382,14 @@ export default function AuthAccountView({
                       </div>
 
                       <div className="flex items-center gap-3 shrink-0">
-                        <p className="font-mono tabular-nums text-base font-semibold text-[#1E1D1A]">
+                        <p className="font-mono tabular-nums text-base font-semibold text-[#211C18]">
                           KES {order.total_kes.toLocaleString()}
                         </p>
                         <button
                           type="button"
                           onClick={() => toggleCompletedTracker(order.id)}
                           aria-expanded={isExpanded}
-                          className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium text-[#56483C] bg-[#DFDBD2] hover:bg-[#D2CDC3] rounded-lg transition-colors cursor-pointer"
+                          className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium text-[#7A4633] bg-[#E1D7CC] hover:bg-[#D5C8BA] rounded-lg transition-colors cursor-pointer"
                         >
                           <span>Track Order</span>
                           {isExpanded ? (
@@ -425,21 +425,21 @@ export default function AuthAccountView({
         {/* Left Explanatory Column */}
         <div className="lg:col-span-5 space-y-6">
           <div>
-            <p className="text-xs font-medium uppercase tracking-wider text-[#56483C]">
+            <p className="text-xs font-medium uppercase tracking-wider text-[#7A4633]">
               Customer Account &amp; Rewards
             </p>
-            <h1 className="mt-2 font-display text-3xl font-semibold text-[#1E1D1A] leading-tight">
+            <h1 className="mt-2 font-display text-3xl font-semibold text-[#211C18] leading-tight">
               Register once for 90-minute neighborhood deliveries
             </h1>
-            <p className="mt-3 text-sm text-[#57524A] leading-relaxed">
+            <p className="mt-3 text-sm text-[#5B5047] leading-relaxed">
               Save your delivery estate and M-Pesa number for faster checkout, track your live
               deliveries, and earn Mboga Loyalty Points on every basket.
             </p>
           </div>
 
-          <div className="p-5 bg-[#DFDBD2] border border-[#1E1D1A]/10 rounded-xl space-y-3 text-xs text-[#57524A]">
-            <div className="flex items-center gap-2 text-[#1E1D1A] font-semibold">
-              <ShieldCheck className="w-4 h-4 text-[#56483C]" />
+          <div className="p-5 bg-[#E1D7CC] border border-[#211C18]/10 rounded-xl space-y-3 text-xs text-[#5B5047]">
+            <div className="flex items-center gap-2 text-[#211C18] font-semibold">
+              <ShieldCheck className="w-4 h-4 text-[#7A4633]" />
               <span>Account Privacy &amp; Protection</span>
             </div>
             <p>
@@ -455,9 +455,9 @@ export default function AuthAccountView({
         </div>
 
         {/* Right Form Card */}
-        <div className="lg:col-span-7 bg-[#FBF9F5] border border-[#1E1D1A]/12 rounded-2xl p-6 sm:p-8">
-          <div className="flex items-center justify-between gap-4 pb-6 border-b border-[#1E1D1A]/10">
-            <div className="flex items-center gap-1 p-1 bg-[#DFDBD2] rounded-lg">
+        <div className="lg:col-span-7 bg-[#FAF7F3] border border-[#211C18]/12 rounded-2xl p-6 sm:p-8">
+          <div className="flex items-center justify-between gap-4 pb-6 border-b border-[#211C18]/10">
+            <div className="flex items-center gap-1 p-1 bg-[#E1D7CC] rounded-lg">
               <button
                 type="button"
                 onClick={() => {
@@ -466,8 +466,8 @@ export default function AuthAccountView({
                 }}
                 className={`px-4 py-1.5 text-xs font-semibold rounded-md transition-colors cursor-pointer ${
                   mode === 'register'
-                    ? 'bg-[#FBF9F5] text-[#1E1D1A] shadow-xs'
-                    : 'text-[#57524A] hover:text-[#1E1D1A]'
+                    ? 'bg-[#FAF7F3] text-[#211C18] shadow-xs'
+                    : 'text-[#5B5047] hover:text-[#211C18]'
                 }`}
               >
                 Create Account
@@ -480,8 +480,8 @@ export default function AuthAccountView({
                 }}
                 className={`px-4 py-1.5 text-xs font-semibold rounded-md transition-colors cursor-pointer ${
                   mode === 'login'
-                    ? 'bg-[#FBF9F5] text-[#1E1D1A] shadow-xs'
-                    : 'text-[#57524A] hover:text-[#1E1D1A]'
+                    ? 'bg-[#FAF7F3] text-[#211C18] shadow-xs'
+                    : 'text-[#5B5047] hover:text-[#211C18]'
                 }`}
               >
                 Sign In
@@ -505,7 +505,7 @@ export default function AuthAccountView({
                 <div>
                   <label
                     htmlFor="reg-name"
-                    className="block text-xs font-semibold text-[#1E1D1A] mb-1.5"
+                    className="block text-xs font-semibold text-[#211C18] mb-1.5"
                   >
                     Full Name
                   </label>
@@ -514,11 +514,11 @@ export default function AuthAccountView({
                     type="text"
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
-                    placeholder="e.g. Amina Wanjiku"
-                    className={`w-full px-3.5 py-2.5 text-sm rounded-lg border bg-[#F3F0EA] text-[#1E1D1A] placeholder:text-[#57524A]/65 focus:outline-none ${
+                    placeholder="Your full name"
+                    className={`w-full px-3.5 py-2.5 text-sm rounded-lg border bg-[#F4EFE9] text-[#211C18] placeholder:text-[#5B5047]/65 focus:outline-none ${
                       errors.fullName
                         ? 'border-[#B91C1C]'
-                        : 'border-[#1E1D1A]/15 focus:border-[#56483C]'
+                        : 'border-[#211C18]/15 focus:border-[#7A4633]'
                     }`}
                   />
                   {errors.fullName && (
@@ -529,7 +529,7 @@ export default function AuthAccountView({
                 <div>
                   <label
                     htmlFor="reg-phone"
-                    className="block text-xs font-semibold text-[#1E1D1A] mb-1.5"
+                    className="block text-xs font-semibold text-[#211C18] mb-1.5"
                   >
                     M-Pesa Mobile Number
                   </label>
@@ -539,10 +539,10 @@ export default function AuthAccountView({
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="0712345678"
-                    className={`w-full px-3.5 py-2.5 text-sm rounded-lg border bg-[#F3F0EA] text-[#1E1D1A] placeholder:text-[#57524A]/65 focus:outline-none ${
+                    className={`w-full px-3.5 py-2.5 text-sm rounded-lg border bg-[#F4EFE9] text-[#211C18] placeholder:text-[#5B5047]/65 focus:outline-none ${
                       errors.phone
                         ? 'border-[#B91C1C]'
-                        : 'border-[#1E1D1A]/15 focus:border-[#56483C]'
+                        : 'border-[#211C18]/15 focus:border-[#7A4633]'
                     }`}
                   />
                   {errors.phone && (
@@ -555,7 +555,7 @@ export default function AuthAccountView({
                 <div>
                   <label
                     htmlFor="reg-email"
-                    className="block text-xs font-semibold text-[#1E1D1A] mb-1.5"
+                    className="block text-xs font-semibold text-[#211C18] mb-1.5"
                   >
                     Email Address
                   </label>
@@ -564,11 +564,11 @@ export default function AuthAccountView({
                     type="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    placeholder="amina@example.co.ke"
-                    className={`w-full px-3.5 py-2.5 text-sm rounded-lg border bg-[#F3F0EA] text-[#1E1D1A] placeholder:text-[#57524A]/65 focus:outline-none ${
+                    placeholder="you@example.co.ke"
+                    className={`w-full px-3.5 py-2.5 text-sm rounded-lg border bg-[#F4EFE9] text-[#211C18] placeholder:text-[#5B5047]/65 focus:outline-none ${
                       errors.email
                         ? 'border-[#B91C1C]'
-                        : 'border-[#1E1D1A]/15 focus:border-[#56483C]'
+                        : 'border-[#211C18]/15 focus:border-[#7A4633]'
                     }`}
                   />
                   {errors.email && (
@@ -579,7 +579,7 @@ export default function AuthAccountView({
                 <div>
                   <label
                     htmlFor="reg-neighborhood"
-                    className="block text-xs font-semibold text-[#1E1D1A] mb-1.5"
+                    className="block text-xs font-semibold text-[#211C18] mb-1.5"
                   >
                     Delivery Estate / Landmark
                   </label>
@@ -589,10 +589,10 @@ export default function AuthAccountView({
                     value={neighborhood}
                     onChange={(e) => setNeighborhood(e.target.value)}
                     placeholder="Kilimani, Yaya Centre"
-                    className={`w-full px-3.5 py-2.5 text-sm rounded-lg border bg-[#F3F0EA] text-[#1E1D1A] placeholder:text-[#57524A]/65 focus:outline-none ${
+                    className={`w-full px-3.5 py-2.5 text-sm rounded-lg border bg-[#F4EFE9] text-[#211C18] placeholder:text-[#5B5047]/65 focus:outline-none ${
                       errors.neighborhood
                         ? 'border-[#B91C1C]'
-                        : 'border-[#1E1D1A]/15 focus:border-[#56483C]'
+                        : 'border-[#211C18]/15 focus:border-[#7A4633]'
                     }`}
                   />
                   {errors.neighborhood && (
@@ -605,7 +605,7 @@ export default function AuthAccountView({
                 <div>
                   <label
                     htmlFor="reg-password"
-                    className="block text-xs font-semibold text-[#1E1D1A] mb-1.5"
+                    className="block text-xs font-semibold text-[#211C18] mb-1.5"
                   >
                     Password (min 8 characters)
                   </label>
@@ -615,10 +615,10 @@ export default function AuthAccountView({
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="••••••••"
-                    className={`w-full px-3.5 py-2.5 text-sm rounded-lg border bg-[#F3F0EA] text-[#1E1D1A] placeholder:text-[#57524A]/65 focus:outline-none ${
+                    className={`w-full px-3.5 py-2.5 text-sm rounded-lg border bg-[#F4EFE9] text-[#211C18] placeholder:text-[#5B5047]/65 focus:outline-none ${
                       errors.password
                         ? 'border-[#B91C1C]'
-                        : 'border-[#1E1D1A]/15 focus:border-[#56483C]'
+                        : 'border-[#211C18]/15 focus:border-[#7A4633]'
                     }`}
                   />
                   {errors.password && (
@@ -629,7 +629,7 @@ export default function AuthAccountView({
                 <div>
                   <label
                     htmlFor="reg-confirm"
-                    className="block text-xs font-semibold text-[#1E1D1A] mb-1.5"
+                    className="block text-xs font-semibold text-[#211C18] mb-1.5"
                   >
                     Confirm Password
                   </label>
@@ -639,10 +639,10 @@ export default function AuthAccountView({
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
                     placeholder="••••••••"
-                    className={`w-full px-3.5 py-2.5 text-sm rounded-lg border bg-[#F3F0EA] text-[#1E1D1A] placeholder:text-[#57524A]/65 focus:outline-none ${
+                    className={`w-full px-3.5 py-2.5 text-sm rounded-lg border bg-[#F4EFE9] text-[#211C18] placeholder:text-[#5B5047]/65 focus:outline-none ${
                       errors.confirmPassword
                         ? 'border-[#B91C1C]'
-                        : 'border-[#1E1D1A]/15 focus:border-[#56483C]'
+                        : 'border-[#211C18]/15 focus:border-[#7A4633]'
                     }`}
                   />
                   {errors.confirmPassword && (
@@ -652,12 +652,12 @@ export default function AuthAccountView({
               </div>
 
               <div>
-                <label className="flex items-start gap-2.5 text-xs text-[#57524A] cursor-pointer">
+                <label className="flex items-start gap-2.5 text-xs text-[#5B5047] cursor-pointer">
                   <input
                     type="checkbox"
                     checked={consentChecked}
                     onChange={(e) => setConsentChecked(e.target.checked)}
-                    className="mt-0.5 rounded border-[#1E1D1A]/30 accent-[#56483C] focus:ring-[#56483C]"
+                    className="mt-0.5 rounded border-[#211C18]/30 accent-[#7A4633] focus:ring-[#7A4633]"
                   />
                   <span>
                     I consent to Mama Mboga Digital processing my delivery address and phone
@@ -673,7 +673,7 @@ export default function AuthAccountView({
               <button
                 type="submit"
                 disabled={submitting}
-                className="w-full inline-flex items-center justify-center gap-2 py-3 px-5 text-sm font-semibold text-white bg-[#56483C] hover:bg-[#3F342B] rounded-lg transition-colors cursor-pointer disabled:opacity-60"
+                className="w-full inline-flex items-center justify-center gap-2 py-3 px-5 text-sm font-semibold text-white bg-[#7A4633] hover:bg-[#5E3425] rounded-lg transition-colors cursor-pointer disabled:opacity-60"
               >
                 <UserPlus className="w-4 h-4" />
                 <span>
@@ -686,7 +686,7 @@ export default function AuthAccountView({
               <div>
                 <label
                   htmlFor="login-email"
-                  className="block text-xs font-semibold text-[#1E1D1A] mb-1.5"
+                  className="block text-xs font-semibold text-[#211C18] mb-1.5"
                 >
                   Registered Email Address
                 </label>
@@ -695,11 +695,11 @@ export default function AuthAccountView({
                   type="email"
                   value={loginEmail}
                   onChange={(e) => setLoginEmail(e.target.value)}
-                  placeholder="wanjiku@mamamboga.ke"
-                  className={`w-full px-3.5 py-2.5 text-sm rounded-lg border bg-[#F3F0EA] text-[#1E1D1A] placeholder:text-[#57524A]/65 focus:outline-none ${
+                  placeholder="you@example.co.ke"
+                  className={`w-full px-3.5 py-2.5 text-sm rounded-lg border bg-[#F4EFE9] text-[#211C18] placeholder:text-[#5B5047]/65 focus:outline-none ${
                     loginErrors.email
                       ? 'border-[#B91C1C]'
-                      : 'border-[#1E1D1A]/15 focus:border-[#56483C]'
+                      : 'border-[#211C18]/15 focus:border-[#7A4633]'
                   }`}
                 />
                 {loginErrors.email && (
@@ -710,7 +710,7 @@ export default function AuthAccountView({
               <div>
                 <label
                   htmlFor="login-password"
-                  className="block text-xs font-semibold text-[#1E1D1A] mb-1.5"
+                  className="block text-xs font-semibold text-[#211C18] mb-1.5"
                 >
                   Password
                 </label>
@@ -720,10 +720,10 @@ export default function AuthAccountView({
                   value={loginPassword}
                   onChange={(e) => setLoginPassword(e.target.value)}
                   placeholder="••••••••"
-                  className={`w-full px-3.5 py-2.5 text-sm rounded-lg border bg-[#F3F0EA] text-[#1E1D1A] placeholder:text-[#57524A]/65 focus:outline-none ${
+                  className={`w-full px-3.5 py-2.5 text-sm rounded-lg border bg-[#F4EFE9] text-[#211C18] placeholder:text-[#5B5047]/65 focus:outline-none ${
                     loginErrors.password
                       ? 'border-[#B91C1C]'
-                      : 'border-[#1E1D1A]/15 focus:border-[#56483C]'
+                      : 'border-[#211C18]/15 focus:border-[#7A4633]'
                   }`}
                 />
                 {loginErrors.password && (
@@ -734,7 +734,7 @@ export default function AuthAccountView({
               <button
                 type="submit"
                 disabled={submitting}
-                className="w-full py-3 px-5 text-sm font-semibold text-white bg-[#56483C] hover:bg-[#3F342B] rounded-lg transition-colors cursor-pointer disabled:opacity-60"
+                className="w-full py-3 px-5 text-sm font-semibold text-white bg-[#7A4633] hover:bg-[#5E3425] rounded-lg transition-colors cursor-pointer disabled:opacity-60"
               >
                 {submitting ? 'Signing In...' : 'Sign In'}
               </button>

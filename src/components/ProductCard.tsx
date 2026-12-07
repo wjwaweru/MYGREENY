@@ -42,8 +42,8 @@ export default function ProductCard({
       onMouseLeave={() => setIsRolledOver(false)}
       className={`group flex flex-col border rounded-xl overflow-hidden transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-md ${
         theme === 'catalog'
-          ? 'bg-[#F7F9F7] border-[#16241C]/12'
-          : 'bg-white border-[#16241C]/10'
+          ? 'bg-[#F6F8F7] border-[#172321]/12'
+          : 'bg-[#FDFCF9] border-[#1A241E]/10'
       }`}
     >
       {/* 4:3 Image Frame with JavaScript Interactive Rollover Overlay */}
@@ -60,7 +60,7 @@ export default function ProductCard({
           }
         }}
         aria-label={`Inspect ${product.name}`}
-        className="relative aspect-[4/3] w-full bg-[#F2F0EB] overflow-hidden cursor-pointer focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[#1B5E3A]"
+        className="relative aspect-[4/3] w-full bg-[#EDE9DF] overflow-hidden cursor-pointer focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[#3A5A40]"
       >
         {!imgFailed ? (
           <img
@@ -73,9 +73,9 @@ export default function ProductCard({
             }`}
           />
         ) : (
-          <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-[#F2F0EB] to-[#E5E2D9] text-[#536358]">
-            <Sprout className="w-8 h-8 mb-2 text-[#1B5E3A]" aria-hidden="true" />
-            <span className="text-sm font-semibold text-[#16241C]">{product.name}</span>
+          <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-[#EDE9DF] to-[#E1DBD0] text-[#4E5D52]">
+            <Sprout className="w-8 h-8 mb-2 text-[#3A5A40]" aria-hidden="true" />
+            <span className="text-sm font-semibold text-[#1A241E]">{product.name}</span>
           </div>
         )}
 
@@ -117,26 +117,26 @@ export default function ProductCard({
             <span className="truncate">{product.unit_label}</span>
           </div>
 
-          <h3 className="mt-1.5 text-base font-semibold text-[#16241C] leading-snug">
+          <h3 className="mt-1.5 text-base font-semibold text-[#1A241E] leading-snug">
             <button
               type="button"
               onClick={() => onSelectProduct(product)}
               className={`text-left transition-colors cursor-pointer ${
-                theme === 'catalog' ? 'hover:text-[#254D3D]' : 'hover:text-[#1B5E3A]'
+                theme === 'catalog' ? 'hover:text-[#264E4A]' : 'hover:text-[#3A5A40]'
               }`}
             >
               {product.name}
             </button>
           </h3>
 
-          <p className="mt-1.5 text-sm text-[#536358] line-clamp-2 leading-relaxed">
+          <p className="mt-1.5 text-sm text-[#4E5D52] line-clamp-2 leading-relaxed">
             {product.short_description}
           </p>
         </div>
 
-        <div className="pt-3 border-t border-[#16241C]/8 flex items-center justify-between gap-3">
+        <div className="pt-3 border-t border-[#1A241E]/8 flex items-center justify-between gap-3">
           <div>
-            <p className="font-mono tabular-nums text-[15px] font-semibold text-[#16241C]">
+            <p className="font-mono tabular-nums text-[15px] font-semibold text-[#1A241E]">
               KES {product.price_kes.toLocaleString()}
             </p>
             <p
@@ -144,8 +144,8 @@ export default function ProductCard({
                 isOutOfStock
                   ? 'text-[#B91C1C]'
                   : isLowStock
-                  ? 'text-[#C26D18]'
-                  : 'text-[#536358]'
+                  ? 'text-[#A65B2A]'
+                  : 'text-[#4E5D52]'
               }`}
             >
               {isOutOfStock
@@ -162,10 +162,10 @@ export default function ProductCard({
             disabled={isOutOfStock}
             className={`inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed ${
               justAdded
-                ? 'bg-[#16241C] text-white'
+                ? 'bg-[#1A241E] text-white'
                 : theme === 'catalog'
-                ? 'bg-[#254D3D] hover:bg-[#1B3B2E] text-white'
-                : 'bg-[#1B5E3A] hover:bg-[#14472C] text-white'
+                ? 'bg-[#264E4A] hover:bg-[#1C3B38] text-white'
+                : 'bg-[#3A5A40] hover:bg-[#2C4631] text-white'
             }`}
           >
             {justAdded ? (

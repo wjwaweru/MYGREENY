@@ -120,15 +120,15 @@ export default function App() {
   const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
 
   const pageShellClass: Record<PageView, string> = {
-    home: 'bg-[#FAF9F6] text-[#16241C]',
-    catalog: 'bg-[#E7ECE8] text-[#16241C]',
-    account: 'bg-[#EBE8E1] text-[#1E1D1A]',
+    home: 'bg-[#F7F5EF] text-[#1A241E]',
+    catalog: 'bg-[#E2E8E5] text-[#172321]',
+    account: 'bg-[#ECE5DD] text-[#211C18]',
   };
 
   const footerClass: Record<PageView, string> = {
-    home: 'bg-white border-[#16241C]/10 text-[#536358]',
-    catalog: 'bg-[#DFE6E0] border-[#16241C]/12 text-[#45564B]',
-    account: 'bg-[#E2DFD7] border-[#1E1D1A]/12 text-[#57524A]',
+    home: 'bg-[#FDFCF9] border-[#1A241E]/10 text-[#4E5D52]',
+    catalog: 'bg-[#D8E1DE] border-[#172321]/12 text-[#425451]',
+    account: 'bg-[#E2D8CE] border-[#211C18]/12 text-[#5B5047]',
   };
 
   return (
@@ -180,7 +180,15 @@ export default function App() {
       <footer className={`border-t py-8 mt-12 no-print transition-colors duration-200 ${footerClass[activePage]}`}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs">
           <div>
-            <p className={`font-display text-sm font-semibold ${activePage === 'account' ? 'text-[#1E1D1A]' : 'text-[#16241C]'}`}>
+            <p
+              className={`font-display text-sm font-semibold ${
+                activePage === 'account'
+                  ? 'text-[#211C18]'
+                  : activePage === 'catalog'
+                  ? 'text-[#172321]'
+                  : 'text-[#1A241E]'
+              }`}
+            >
               Mama Mboga Digital
             </p>
             <p className="mt-1">
@@ -192,21 +200,27 @@ export default function App() {
             <button
               type="button"
               onClick={() => handleNavigate('home')}
-              className={`cursor-pointer ${activePage === 'account' ? 'hover:text-[#1E1D1A]' : 'hover:text-[#16241C]'}`}
+              className={`cursor-pointer ${
+                activePage === 'account' ? 'hover:text-[#211C18]' : 'hover:text-[#1A241E]'
+              }`}
             >
               Home
             </button>
             <button
               type="button"
               onClick={() => handleNavigate('catalog')}
-              className={`cursor-pointer ${activePage === 'account' ? 'hover:text-[#1E1D1A]' : 'hover:text-[#16241C]'}`}
+              className={`cursor-pointer ${
+                activePage === 'account' ? 'hover:text-[#211C18]' : 'hover:text-[#1A241E]'
+              }`}
             >
               Produce Catalog
             </button>
             <button
               type="button"
               onClick={() => handleNavigate('account')}
-              className={`cursor-pointer ${activePage === 'account' ? 'hover:text-[#1E1D1A]' : 'hover:text-[#16241C]'}`}
+              className={`cursor-pointer ${
+                activePage === 'account' ? 'hover:text-[#211C18]' : 'hover:text-[#1A241E]'
+              }`}
             >
               Customer Account
             </button>
