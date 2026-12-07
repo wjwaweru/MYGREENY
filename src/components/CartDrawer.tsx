@@ -28,8 +28,8 @@ export default function CartDrawer({
   const [customerName, setCustomerName] = useState('');
   const [customerPhone, setCustomerPhone] = useState('');
   const [deliveryArea, setDeliveryArea] = useState('');
-  const [paymentMethod, setPaymentMethod] = useState<'M-Pesa STK Push' | 'Card / Pesalink'>(
-    'M-Pesa STK Push'
+  const [paymentMethod, setPaymentMethod] = useState<'M-Pesa on Delivery' | 'Cash on Delivery'>(
+    'M-Pesa on Delivery'
   );
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -163,9 +163,9 @@ export default function CartDrawer({
               </div>
 
               <p className="text-xs text-[#536358] leading-relaxed">
-                {confirmation.payment_method === 'M-Pesa STK Push'
-                  ? 'M-Pesa STK prompt dispatched to your handset. SQL inventory has been updated atomically.'
-                  : 'Pesalink / Card authorization verified. SQL inventory has been updated atomically.'}
+                {confirmation.payment_method === 'M-Pesa on Delivery'
+                  ? 'Your neighborhood rider will share our Till / Paybill details upon arrival at your doorstep.'
+                  : 'Please have cash ready for your neighborhood rider upon doorstep delivery.'}
               </p>
 
               <div className="pt-3 border-t border-[#16241C]/10 space-y-2 text-xs">
@@ -202,7 +202,7 @@ export default function CartDrawer({
                   </div>
                 </div>
                 <div className="pt-2 border-t border-[#16241C]/10 flex justify-between font-semibold text-sm text-[#16241C]">
-                  <span>Total Paid</span>
+                  <span>Total Due ({confirmation.payment_method})</span>
                   <span className="font-mono tabular-nums">
                     KES {confirmation.total_kes.toLocaleString()}
                   </span>
@@ -297,10 +297,10 @@ export default function CartDrawer({
                 ))}
               </div>
 
-              {/* Delivery & M-Pesa Checkout Form */}
+              {/* Delivery & Payment Preference Form */}
               <form id="checkout-form" onSubmit={handleCheckout} className="space-y-3.5 pt-2">
                 <h3 className="text-xs font-semibold uppercase tracking-wider text-[#536358]">
-                  Delivery &amp; Payment Verification
+                  Delivery &amp; Payment Preference
                 </h3>
 
                 {error && (
@@ -322,8 +322,8 @@ export default function CartDrawer({
                   type="tel"
                   value={customerPhone}
                   onChange={(e) => setCustomerPhone(e.target.value)}
-                  placeholder="M-Pesa Phone (e.g. 0712345678)"
-                  aria-label="M-Pesa Phone Number"
+                  placeholder="Phone Number (e.g. 0712345678)"
+                  aria-label="Phone Number"
                   className="w-full px-3.5 py-2 text-sm bg-white border border-[#16241C]/15 rounded-lg focus:outline-none focus:border-[#1B5E3A]"
                 />
 
@@ -337,7 +337,7 @@ export default function CartDrawer({
                 />
 
                 <div className="grid grid-cols-2 gap-2">
-                  {(['M-Pesa STK Push', 'Card / Pesalink'] as const).map((method) => (
+                  {(['M-Pesa on Delivery', 'Cash on Delivery'] as const).map((method) => (
                     <button
                       key={method}
                       type="button"
@@ -408,7 +408,7 @@ export default function CartDrawer({
               className="w-full py-3 px-5 text-sm font-semibold text-white bg-[#1B5E3A] hover:bg-[#14472C] rounded-lg transition-colors cursor-pointer disabled:opacity-60"
             >
               {submitting
-                ? 'Processing Checkout...'
+                ? 'Placing Order...'
                 : `Confirm Order · KES ${totalKes.toLocaleString()}`}
             </button>
           </div>

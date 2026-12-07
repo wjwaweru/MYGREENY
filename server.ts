@@ -341,7 +341,9 @@ app.get('/api/auth/me', requireAuth, (req: AuthenticatedRequest, res: Response) 
 
     const orders = db
       .prepare(
-        'SELECT id, order_code, customer_name, customer_phone, delivery_area, payment_method, total_kes, status, created_at FROM orders WHERE user_id = ? ORDER BY id DESC'
+        `SELECT id, order_code, customer_name, customer_phone, delivery_area,
+                payment_method, total_kes, status, created_at
+         FROM orders WHERE user_id = ? ORDER BY id DESC`
       )
       .all(uid) as Array<{
       id: number;
@@ -376,7 +378,8 @@ app.get('/api/auth/me', requireAuth, (req: AuthenticatedRequest, res: Response) 
 
 /**
  * POST /api/orders
- * Atomically records a produce order, decrements product inventory, and awards loyalty points.
+ * Atomically records a small-scale neighborhood produce order, decrements inventory,
+ * and awards Mboga loyalty points.
  */
 app.post('/api/orders', attachOptionalSession, (req: AuthenticatedRequest, res: Response) => {
   try {
@@ -389,7 +392,9 @@ app.post('/api/orders', attachOptionalSession, (req: AuthenticatedRequest, res: 
     const deliveryArea =
       typeof req.body.delivery_area === 'string' ? req.body.delivery_area.trim() : '';
     const paymentMethod =
-      req.body.payment_method === 'Card / Pesalink' ? 'Card / Pesalink' : 'M-Pesa STK Push';
+      req.body.payment_method === 'Cash on Delivery'
+        ? 'Cash on Delivery'
+        : 'M-Pesa on Delivery';
     const items = Array.isArray(req.body.items) ? req.body.items : [];
 
     if (customerName.length < 2) {
@@ -399,7 +404,7 @@ app.post('/api/orders', attachOptionalSession, (req: AuthenticatedRequest, res: 
     if (!KENYA_PHONE_REGEX.test(customerPhone)) {
       res
         .status(400)
-        .json({ error: 'Enter a valid Kenyan mobile number for delivery & M-Pesa prompt.' });
+        .json({ error: 'Enter a valid Kenyan mobile number for delivery coordination.' });
       return;
     }
     if (deliveryArea.length < 2) {
